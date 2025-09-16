@@ -268,7 +268,8 @@ export async function generateCompletions({
 }> {
   let extract: any;
   let warning: string | undefined;
-  let currentModel = model;
+  logger.debug("currentModel is hardcoded to azure/gpt-4o-mini");
+  let currentModel = getModel("gpt-4o-mini", "azure");
   let lastError: Error | null = null;
 
   if (markdown === undefined) {
